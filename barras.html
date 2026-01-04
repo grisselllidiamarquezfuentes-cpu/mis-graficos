@@ -1,0 +1,34 @@
+<html>
+  <head>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawSheetName);
+
+      function drawSheetName() {
+        var queryString = encodeURIComponent('SELECT C, D OFFSET 0');
+
+        var query = new google.visualization.Query(
+          'https://docs.google.com/spreadsheets/d/e/2PACX-1vS2NT36hdSPOh6fsnUTUEA3i0YUazJMcpcvl74Yt5FNzp_G1G2lYZLA4cIxRQqb23IOcufn8LvMc4B1/pub?gid=0&headers=1&tq='
+          + queryString
+        );
+        query.send(handleSampleDataQueryResponse);
+      }
+
+      function handleSampleDataQueryResponse(response) {
+        if (response.isError()) { alert('Error: ' + response.getMessage()); return; }
+        var data = response.getDataTable();
+        var chart = new google.visualization.BarChart(document.getElementById('chart_div'));
+        chart.draw(data, { 
+          title:"Finanzas", 
+          width:'100%', height:400, isStacked:true,
+          hAxis:{title:"Gastos", titleTextStyle:{color:'#00ff00', fontSize:20}},
+          vAxis:{title:"Soles", titleTextStyle:{color:'#00ff00', fontSize:20}}
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="chart_div"></div>
+  </body>
+</html>
